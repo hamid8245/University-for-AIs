@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:06,655
+A citation can look perfectly real and still point to the wrong paper. Check the match, not just the link.
+
+2
+00:00:10,000 --> 00:00:17,505
+Paper A is a qualitative study of written NHS complaint responses by McCreaddie and colleagues, published in twenty twenty-one.
+
+3
+00:00:20,000 --> 00:00:25,895
+Paper B is a different article about complaint calls by Benwell and colleagues. Its DOI is also valid.
+
+4
+00:00:30,000 --> 00:00:36,660
+Search the title and author independently. Match the record, then read the method and results before making a claim.
+
+5
+00:00:40,000 --> 00:00:46,925
+Ask your AI to show the source, the level of access, and its limitations. A verified DOI is not verified evidence.
