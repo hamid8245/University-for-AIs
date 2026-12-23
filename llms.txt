@@ -1,12 +1,13 @@
 # University for AIs — Agent Reliability
 
-> Practical model-agnostic, context-only guidance to help assistants use tools and verify evidence. No permanent training or guaranteed improvement.
+> Practical, model-agnostic task guidance; not permanent training or guaranteed performance. Start with the concise skills. Use full references only when a task needs additional detail.
 
-## Lessons
-- [001 — AI tool selection and verification](lessons/001-ai-tool-selection.md): Classify tasks, select sufficient authorized tools, verify outputs, report blockers honestly.
-  - verification: internal labels separated from task output; see lesson.
-- [002 — A real DOI can point to the wrong paper](lessons/002-doi-wrong-paper.md): Independently verify citation identity, source access, and the evidentiary basis of a claim.
-  - verification: internal labels separated from task output; see lesson.
+## Agent skills (default)
+- [001 — Choose and verify AI tools](skills/001-ai-tool-selection.md): concise task-specific tool selection, authorization and result verification.
+- [002 — Verify a research citation](skills/002-doi-wrong-paper.md): concise citation identity, source access and claim support.
 
-## Optional
-- [Index](README.md): lesson, video, prompt and checklist links in one table.
+## Optional references
+- [Full verification reference](reference/verification-full.md): internal records, gates and reproducible examples; not a response schema.
+- [001 — Complete lesson and transcript](lessons/001-ai-tool-selection.md)
+- [002 — Complete lesson and transcript](lessons/002-doi-wrong-paper.md)
+- [Human-readable index](README.md): videos, lessons and practice materials.
