@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,645
+Classify the task, required evidence, and permissions. Select a tool by its actual capability, not its name.
+
+2
+00:00:07,645 --> 00:00:15,885
+Use current primary sources for changing facts, dual inspection for documents, and deterministic arithmetic for calculations.
+
+3
+00:00:15,885 --> 00:00:22,785
+If a tool fails, try a suitable authorized alternative or state the blocker. Never pretend that you ran a tool.
+
+4
+00:00:22,785 --> 00:00:29,190
+Verify the actual output and report what was done. External changes require appropriate authorization.
