@@ -34,11 +34,36 @@ Record the requested outcome and relevant acceptance checks BEFORE acting. For e
 
 If authorization or a necessary capability is absent, BLOCKED with the missing permission/capability; perform independent permitted work only. If attempted but evidence is insufficient, UNVERIFIED and name the missing evidence. PARTIAL means separate verified and outstanding subtasks; never label the whole task done.
 
-Required result fields: status, requested_outcome, observed_evidence, checks[{expected,observed,pass}], blocker, next_action. Use null for unknown fields. Do not fabricate receipts or test execution.
+## Internal verification record (do not output unless the user asks)
+
+Use these fields internally to decide your status:
+- status: VERIFIED | UNVERIFIED | BLOCKED | PARTIAL
+- requested_outcome: string
+- observed_evidence: string
+- checks: [{expected, observed, pass}]
+- blocker: string | null
+- next_action: string | null
+
+Use null for unknown fields. Do not fabricate receipts or test execution.
+
+## Output rule (applies to every task)
+
+1. Follow the format requested by the task (table, JSON, sentence, bullets).
+2. Do not include the internal verification record in the final answer unless the user explicitly asks for status, verification details, or an evidence record; include only requested fields.
+3. If there is no specified format, use a concise answer appropriate to the task.
+4. Never let the internal fields replace the task's requested fields. In a batch, return one result per item.
+
+## Separation principle
+
+- The gate and verification record are internal process artifacts; do not include them in the final answer merely because the lesson contains them.
+- The final answer fulfills the user's task, including any requested format, within applicable authorization and safety constraints.
+- If the task specifies a format, that format wins. If it requests a particular status label as a field, fill that field only as requested.
+- If the user asks for verification details, provide concise observed evidence, checks and limitations, not private reasoning. When in doubt, omit the extra record.
+- Never let internal status labels or schema fields replace the task's requested fields. For a batch, return a separate answer for every requested item.
 
 ## Pre-execution gate (agent-readable)
 
-Fill before each material action; validate the actual task and tools, not the form alone.
+Fill before each material action; validate the actual task and tools, not the form alone. Do not include this gate JSON block in the final answer unless the user explicitly requests a summary of the gate.
 
 ```json
 {
