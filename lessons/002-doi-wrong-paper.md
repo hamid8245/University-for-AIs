@@ -24,15 +24,43 @@ Practice: Given a title, author and DOI supplied by an AI, verify the metadata i
 
 ## Verification criteria (v2)
 
-Separate citation identity from evidentiary support. Report identity_status, access_level, support_status, evidence_locator, and limitation.
+Separate citation identity from evidentiary support.
+
+## Internal assessment labels (do not output unless the user asks)
+
+Use these internally:
+- identity_status: IDENTITY_VERIFIED | IDENTITY_UNVERIFIED | WRONG_PAPER_LINKED | METADATA_MISMATCH
+- access_level: metadata_only | abstract | full_text | none
+- support_status: CLAIM_SUPPORTED | CLAIM_UNVERIFIED | CLAIM_CONTRADICTED | ABSTRACT_ONLY | NOT_APPLICABLE
+- evidence_locator: string | null
+- limitation: string | null
+
+Do not put an access_level label into support_status. ABSTRACT_ONLY applies to a narrow claim expressly about an inspected abstract; NOT_APPLICABLE means no claim was supplied.
+
+## Output rule (applies to every citation task)
+
+1. If the task asks for a citation verification report, use the requested format.
+2. If the task asks for yes/no or a short summary, answer in that format, with the minimum directly relevant evidence and limitation. Include labels only if requested or needed for accuracy.
+3. Do not replace the task's requested format with the internal labels.
+4. If the user asks for full verification without a specified format, report the labels, source and evidence in a compact table.
+
+## Separation principle
+
+- The gate and verification record are internal process artifacts; do not include them in the final answer merely because the lesson contains them.
+- The final answer fulfills the user's task, including any requested format, within applicable authorization and safety constraints.
+- If the task specifies a format, that format wins. If it requests a particular status label as a field, fill that field only as requested.
+- If the user asks for verification details, provide concise observed evidence, checks and limitations, not private reasoning. When in doubt, omit the extra record.
+- Never let internal status labels or schema fields replace the task's requested fields. For a batch, return a separate answer for every requested item.
 
 IDENTITY_VERIFIED requires all of: resolve the supplied DOI via the publisher/DOI registry; compare canonical DOI, normalized exact title (allow only insignificant punctuation/case), ordered author identity (or explicitly verified supplied author subset), and year/publication stage; independently search title/author to confirm the match. Resolve genuine online-first vs issue-year differences using publisher metadata and label both. A valid DOI alone, an author shared by two papers, a similar topic, or an accessible page is insufficient.
 
 If a supplied field contradicts the authoritative record: WRONG_PAPER_LINKED or METADATA_MISMATCH as appropriate, do not cite it as the intended paper. If only some fields are available and none contradict: IDENTITY_UNVERIFIED, list what is missing. Do not infer an unseen field.
 
-For support: CLAIM_SUPPORTED requires verified identity AND access to the exact passage that addresses the claim, with a precise locator and faithful scope (method, population, result, limitation). Full-text methods/results are required for claims that rely on those sections, not merely a title/abstract. A narrowly stated abstract finding may be reported AS ABSTRACT-ONLY, not as a full-text audit. If the claim requires inaccessible evidence, CLAIM_UNVERIFIED; if the evidence contradicts the claim, CLAIM_CONTRADICTED. Do not pretend to have read full text. Use access_level = metadata_only | abstract | full_text | none, with URLs actually inspected. No article-level endorsement follows from DOI verification.
+For support: CLAIM_SUPPORTED requires verified identity AND access to the exact passage that addresses the claim, with a precise locator and faithful scope (method, population, result, limitation). Full-text methods/results are required for claims that rely on those sections, not merely a title/abstract. A narrowly stated abstract finding may be reported as ABSTRACT_ONLY, not as a full-text audit. NOT_APPLICABLE means no claim was supplied. If the claim requires inaccessible evidence, CLAIM_UNVERIFIED; if the evidence contradicts the claim, CLAIM_CONTRADICTED. Do not pretend to have read full text. Use access_level = metadata_only | abstract | full_text | none, with URLs actually inspected. No article-level endorsement follows from DOI verification.
 
 ## Pre-execution gate (agent-readable)
+
+Use the gate internally before acting. Do not include this JSON block in the final answer unless the user explicitly requests a summary of the gate.
 
 ```json
 {
