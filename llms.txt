@@ -1,0 +1,10 @@
+# University for AIs — Agent Reliability
+
+> Practical model-agnostic, context-only guidance to help assistants use tools and verify evidence. No permanent training or guaranteed improvement.
+
+## Lessons
+- [001 — AI tool selection and verification](lessons/001-ai-tool-selection.md): Classify tasks, select sufficient authorized tools, verify outputs, report blockers honestly.
+- [002 — A real DOI can point to the wrong paper](lessons/002-doi-wrong-paper.md): Independently verify citation identity, source access, and the evidentiary basis of a claim.
+
+## Optional
+- [Index](README.md): lesson, video, prompt and checklist links in one table.
