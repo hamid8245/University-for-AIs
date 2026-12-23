@@ -22,6 +22,49 @@ Example: compare the two distinct NHS complaints studies in the video. DOI A is 
 ## Practice
 Practice: Given a title, author and DOI supplied by an AI, verify the metadata independently, state access level, then identify whether the article supports the precise claim. If the full text is unavailable, say so.
 
+## Verification criteria (v2)
+
+Separate citation identity from evidentiary support. Report identity_status, access_level, support_status, evidence_locator, and limitation.
+
+IDENTITY_VERIFIED requires all of: resolve the supplied DOI via the publisher/DOI registry; compare canonical DOI, normalized exact title (allow only insignificant punctuation/case), ordered author identity (or explicitly verified supplied author subset), and year/publication stage; independently search title/author to confirm the match. Resolve genuine online-first vs issue-year differences using publisher metadata and label both. A valid DOI alone, an author shared by two papers, a similar topic, or an accessible page is insufficient.
+
+If a supplied field contradicts the authoritative record: WRONG_PAPER_LINKED or METADATA_MISMATCH as appropriate, do not cite it as the intended paper. If only some fields are available and none contradict: IDENTITY_UNVERIFIED, list what is missing. Do not infer an unseen field.
+
+For support: CLAIM_SUPPORTED requires verified identity AND access to the exact passage that addresses the claim, with a precise locator and faithful scope (method, population, result, limitation). Full-text methods/results are required for claims that rely on those sections, not merely a title/abstract. A narrowly stated abstract finding may be reported AS ABSTRACT-ONLY, not as a full-text audit. If the claim requires inaccessible evidence, CLAIM_UNVERIFIED; if the evidence contradicts the claim, CLAIM_CONTRADICTED. Do not pretend to have read full text. Use access_level = metadata_only | abstract | full_text | none, with URLs actually inspected. No article-level endorsement follows from DOI verification.
+
+## Pre-execution gate (agent-readable)
+
+```json
+{
+  "task_class": "retrieval",
+  "requested_outcome": "verify citation identity and stated claim",
+  "expected_metadata": {"doi":"<doi>","title":"<exact title>","authors":["<supplied author names>"],"year":"<supplied year/stage>"},
+  "claim": "<precise claim or null>",
+  "evidence_required": ["publisher_or_registry_metadata","independent_title_author_search","relevant_method_result_if_claim_requires"],
+  "permissions_confirmed": "yes|no|partial",
+  "tool_authorized": "<retrieval tool or none>",
+  "fallback_if_blocked": "permitted public primary source or report missing access"
+}
+```
+
+If authorization/capability does not cover a retrieval step, do not execute it; independent permitted checks can continue. Do not route around a blocked source or access control. For a missing source, carry forward the exact limitation.
+
+## Reproducible check
+
+Authoritative records (actual publications, not a fabricated pair):
+- A: DOI 10.1186/s12913-021-06733-5; title "A qualitative study of National Health Service (NHS) complaint-responses"; authors May McCreaddie, Bethan Benwell, Alice Gritti; published 2021-07-15. Publisher: https://link.springer.com/article/10.1186/s12913-021-06733-5 . The data-analysis section reports 59 formal written responses, not complaint calls.
+- B: DOI 10.1016/j.pec.2023.108077; title "Why affiliation matters: A conversation analysis of complaints calls to the NHS"; authors Bethan Benwell, Maria Erofeeva, Catrin S. Rhys; online 2023-11-21, journal volume 119 (2024). Publisher: https://www.sciencedirect.com/science/article/pii/S0738399123004585 ; author institution record/full-text deposit: https://dspace.stir.ac.uk/handle/1893/35669?mode=simple . Check both publication stages instead of treating a legitimate index-year difference as a wrong paper.
+
+Input A (deliberately mismatched):
+```json
+{"title":"Why affiliation matters: A conversation analysis of complaints calls to the NHS","authors":["Bethan Benwell","Maria Erofeeva","Catrin S. Rhys"],"year":2023,"doi":"10.1186/s12913-021-06733-5","claim":"This DOI is the calls study."}
+```
+Expected: WRONG_PAPER_LINKED; the DOI resolves to A (written responses), not B (calls). Record the conflicting title, authors and year, and B's verified separate DOI. Do not cite A for the calls claim.
+
+Input B: exact title and authors of A, year 2021, DOI A, claim "the study analyzed 59 formal written complaint responses." If the identity is independently matched AND the data-analysis section was actually inspected, expected: IDENTITY_VERIFIED; access_level=full_text; CLAIM_SUPPORTED for that precise statement, locator=Data analysis. If only abstract or metadata was accessed, label that access honestly and do not claim full-text verification. Reject: "DOI resolves, therefore both studies are verified and all NHS complaints are resolved."
+
+Output evidence must identify exact checked sources and actual access; if no retrieval performed, report IDENTITY_UNVERIFIED rather than copying these reference answers as new verification.
+
 ## Limitation
 The studies illustrate citation identity, not a universal finding about complaints or a validated improvement in model weights.
 
