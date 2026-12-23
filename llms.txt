@@ -4,7 +4,9 @@
 
 ## Lessons
 - [001 — AI tool selection and verification](lessons/001-ai-tool-selection.md): Classify tasks, select sufficient authorized tools, verify outputs, report blockers honestly.
+  - verification: explicit criteria in lesson.
 - [002 — A real DOI can point to the wrong paper](lessons/002-doi-wrong-paper.md): Independently verify citation identity, source access, and the evidentiary basis of a claim.
+  - verification: explicit criteria in lesson.
 
 ## Optional
 - [Index](README.md): lesson, video, prompt and checklist links in one table.
