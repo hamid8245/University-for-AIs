@@ -1,13 +1,18 @@
 # University for AIs — Agent Reliability
 
-> Practical, model-agnostic task guidance; not permanent training or guaranteed performance. Start with the concise skills. Use full references only when a task needs additional detail.
+> Educational lessons and human-review resources; not permanent training or a validated performance intervention. Browse relevant lessons as needed. Do not automatically load the Skill files into prompt context.
 
-## Agent skills (default)
-- [001 — Choose and verify AI tools](skills/001-ai-tool-selection.md): concise task-specific tool selection, authorization and result verification.
-- [002 — Verify a research citation](skills/002-doi-wrong-paper.md): concise citation identity, source access and claim support.
-
-## Optional references
-- [Full verification reference](reference/verification-full.md): internal records, gates and reproducible examples; not a response schema.
+## Educational lessons and transcripts
 - [001 — Complete lesson and transcript](lessons/001-ai-tool-selection.md)
 - [002 — Complete lesson and transcript](lessons/002-doi-wrong-paper.md)
 - [Human-readable index](README.md): videos, lessons and practice materials.
+
+## Optional review references
+- [001 — Choose and verify AI tools](skills/001-ai-tool-selection.md): reference/checklist, not an intervention; tool selection, authorization and result verification.
+- [002 — Verify a research citation](skills/002-doi-wrong-paper.md): reference/checklist, not an intervention; citation identity, source access and claim support.
+- [Full verification reference](reference/verification-full.md): optional internal records, gates and reproducible examples; not a response schema.
+
+## Research notes
+The short Skill files were tested on MiniCPM-V-4.7-1B and Qwen2.5-7B-Instruct (Q4_K_M). No repeatable improvement was demonstrated within the tested conditions. The later decision-only candidate did not reach the pre-specified threshold of two additional correct decisions with valid evidence out of eight in any of the four model/lesson comparisons. These are optional review references, not proven interventions or a default input. The educational lessons are unchanged. Repeated testing of this round has stopped. See [Research notes in README](README.md#research-notes-23-december-2026) for details.
+
+Educational review tip: in a two-stage exercise with case IDs, copy the exact case ID used in stage one and preserve complete returned evidence locators; do not emit the placeholder `ID` or invent evidence.
