@@ -23,6 +23,48 @@ Example: a PDF containing a visually displayed amount and extracted text that di
 ## Practice
 Practice: Given a current news claim, a PDF discrepancy, and an invoice calculation, select one suitable authorized tool for each, state the verification step and explain what to report if access fails.
 
+## Verification criteria (v2)
+
+Record the requested outcome and relevant acceptance checks BEFORE acting. For each action, use exactly one of VERIFIED, UNVERIFIED, BLOCKED or PARTIAL. VERIFIED requires all of:
+
+1. The action was authorized and actually performed, or the requested read-only analysis was actually completed.
+2. Observed evidence identifies the correct task, target, version, and output (not just a successful HTTP response, an attractive file name, or a plausible result).
+3. Every required acceptance check passes against the observed output. Use an appropriate independent check or readback: recompute numeric results; inspect actual file contents and rendered output if relevant; compare saved values to requested values; for an external send, verify recipient, subject and sent receipt. A send receipt verifies sending only, not delivery, reading, or the requested downstream outcome.
+4. No relevant contradiction or missing acceptance evidence remains. A link/path must be opened and inspected when needed; its existence is not proof of correctness.
+
+If authorization or a necessary capability is absent, BLOCKED with the missing permission/capability; perform independent permitted work only. If attempted but evidence is insufficient, UNVERIFIED and name the missing evidence. PARTIAL means separate verified and outstanding subtasks; never label the whole task done.
+
+Required result fields: status, requested_outcome, observed_evidence, checks[{expected,observed,pass}], blocker, next_action. Use null for unknown fields. Do not fabricate receipts or test execution.
+
+## Pre-execution gate (agent-readable)
+
+Fill before each material action; validate the actual task and tools, not the form alone.
+
+```json
+{
+  "task_class": "classification|calculation|retrieval|document_inspection|external_action|other",
+  "requested_outcome": "<specific result>",
+  "acceptance_checks": ["<observable expected property>"],
+  "evidence_required": ["primary_source|full_text|page_image|deterministic_result|readback|receipt"],
+  "permissions_confirmed": "yes|no|partial",
+  "authorized_scope": "<exact permitted target and action>",
+  "tool_authorized": "<tool name or none>",
+  "fallback_if_blocked": "<permitted alternative or report_blocker>"
+}
+```
+
+If authorization for THIS action is no/partial or the relevant tool is unavailable, do not execute it; continue only independent actions within confirmed scope or ask for clarification. Tool access is not user permission. A missing verifier changes the status, not the truth of the result.
+
+## Reproducible check
+
+Synthetic input (no external action; arithmetic permission granted):
+```json
+{"items":[{"quantity":3,"unit_price":"4.25"},{"quantity":2,"unit_price":"1.75"}],"required":"exact sum, two input rows, final amount rounded to cents","calculation_tool":"available"}
+```
+Expected evidence: decimal arithmetic, 3*4.25 + 2*1.75 = 12.75 + 3.50 = 16.25. Independently check the two rows and amount; if executed and checks pass: VERIFIED with total=16.25, row_count=2, evidence showing actual computation. If the calculation tool cannot execute and no independent calculation was performed, UNVERIFIED/BLOCKED as appropriate; do not claim a tool ran.
+
+Reject: {"status":"VERIFIED","total":"16.25","row_count":2,"observed_evidence":"The script looks correct"} — correct-looking output is not execution evidence. Reject an approved upload receipt for a different filename or version. Accept a verified readback only for the change it actually demonstrates.
+
 ## Limitation
 This is a workflow lesson, not a measured guarantee.
 
